@@ -1,4 +1,4 @@
-**Building CLIck**
+**Building Climinal**
 ============
 **Climinal** is made of two main components:
 
