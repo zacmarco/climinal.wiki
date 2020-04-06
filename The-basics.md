@@ -28,16 +28,28 @@ Here some definitions:
 * a **Command** is a single command that can be executed by the CLI when its name is typed in the relevan context
 * a **Context** is a container of commands, and it is used to have different views of available commands depending on current active context. Climinal provides an easy mechanism to switch from one context to the other. 
 * a **Subcommand** is a specialization of a parent command, and gives the user the possibilities of adding more information about the specific sub-function that the user wants to use. A Subcommand is in fact a separate Command to its parent.
+* a **Parameter** is the input data to be passed to the command. Values specified by the user are the actual data needed to implement the required actions
 
 Each of the entities above require additional information to be defined:
 
 * A Context requires a *prompt* to be displayed when execution is in that context
 * A Command or a sub-command requires a *name*, a *brief description* of the command, a *complete description* (aka *help*) of the command usage, and a *callback* to be called to execute the command action.
+* A Parameter requires a *name* and a *description*. Furthermore, developer needs to specify whether a Parameter is mandatory to run a specific command, as well as the number of values that need to be specified.
 
-Here follow some rules:
+Commands
+-----------
+*Commands* are the main entities in the commands tree, and are used to trigger actions (in the form of C/C++ code callbacks) defined by the developer. Command definition specifies the possible layouts of a single command line, and precisely define the interface between the user (who specifies parameters in the form of strings) and the developer (who receives the value specified at runtime in the form of a struct to be used in the command's callback.
 
-* in a specified context, only commands (and related subcommands) that are directly contained in that context are available
-* every context contains implicitly the following default commands, that do not have to be specified in the command tree:
+Commands and sub-commands are treated exactly the same way, so from now on this Wiki will refer to both entities with the more generic term *Command*, unless explicitly specified.
+
+Contexts
+------------
+*Contexts* are commands containers. That means that it specifies a prompt tp be shown at every line and a list of commands.
+Since every *command* need to be within a *context*, the first node of the commands tree is in fact a *context*, known as **main context**.
+Switching from one context to the other needs to be done through a command, that means that, except for the **main context**, all other contexts have a "command" as a parent in the tree.
+
+    * in a specified context, only commands (and related subcommands) that are directly contained in that context are available
+    * every context contains implicitly the following default commands, that do not have to be specified in the command tree:
     * ***exit***: exit from the current context
     * ***end***: go back to the main context
     * ***bye***: terminate the CLI application
@@ -46,8 +58,6 @@ Here follow some rules:
     * *going down the tree*: execute the command or subcommand that connects the new context
     * *going up the tree*: execute the ***exit*** command
     * *going to the main context*: execute the ***end*** command 
-
-Commands and sub-commands are treated exactly the same way, so from now on this Wiki will refer to both entities with the more generic term *Command*, unless explicitly specified.
 
 
 Parameters
