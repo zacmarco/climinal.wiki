@@ -36,20 +36,16 @@ Each of the entities above require additional information to be defined:
 * A Command or a sub-command requires a *name*, a *brief description* of the command, a *complete description* (aka *help*) of the command usage, and a *callback* to be called to execute the command action.
 * A Parameter requires a *name* and a *description*. Furthermore, developer needs to specify whether a Parameter is mandatory to run a specific command, as well as the number of values that need to be specified.
 
-Commands
------------
-*Commands* are the main entities in the commands tree, and are used to trigger actions (in the form of C/C++ code callbacks) defined by the developer. Command definition specifies the possible layouts of a single command line, and precisely define the interface between the user (who specifies parameters in the form of strings) and the developer (who receives the value specified at runtime in the form of a struct to be used in the command's callback.
-
-Commands and sub-commands are treated exactly the same way, so from now on this Wiki will refer to both entities with the more generic term *Command*, unless explicitly specified.
-
 Contexts
 ------------
 *Contexts* are commands containers. That means that it specifies a prompt tp be shown at every line and a list of commands.
 Since every *command* need to be within a *context*, the first node of the commands tree is in fact a *context*, known as **main context**.
 Switching from one context to the other needs to be done through a command, that means that, except for the **main context**, all other contexts have a "command" as a parent in the tree.
 
-    * in a specified context, only commands (and related subcommands) that are directly contained in that context are available
-    * every context contains implicitly the following default commands, that do not have to be specified in the command tree:
+Following rules apply to contexts:
+
+* in a specified context, only commands (and related subcommands) that are directly contained in that context are available
+* every context contains implicitly the following default commands, that do not have to be specified in the command tree:
     * ***exit***: exit from the current context
     * ***end***: go back to the main context
     * ***bye***: terminate the CLI application
@@ -59,6 +55,11 @@ Switching from one context to the other needs to be done through a command, that
     * *going up the tree*: execute the ***exit*** command
     * *going to the main context*: execute the ***end*** command 
 
+Commands
+-----------
+*Commands* are the main entities in the commands tree, and are used to trigger actions (in the form of C/C++ code callbacks) defined by the developer. Command definition specifies the possible layouts of a single command line, and precisely define the interface between the user (who specifies parameters in the form of strings) and the developer (who receives the value specified at runtime in the form of a struct to be used in the command's callback.
+
+Commands and sub-commands are treated exactly the same way, so from now on this Wiki will refer to both entities with the more generic term *Command*, unless explicitly specified.
 
 Parameters
 ------------
