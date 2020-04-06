@@ -89,7 +89,7 @@ In that case you might have an additional parameter, called *contact* to call a 
     prompt> call contact Barack
 ```
 So you are using two separate parameters to specify a phone number or a contact name. Please note that, since every command is one-to-one related to a user callback that implements the functionality, both inputs will call the same developer's callback, so it is up to the developer implementing the logic to implement the call based on user input.
-Of course every more clever logic is allowed: for example a developer could also add some logic to the default parameter handling, allowing something like:
+Of course every more clever logic is allowed: for example a developer could also add some code to the default parameter handling, allowing something like:
 ```
     prompt> call 01234567
     prompt> call contact Barack
@@ -98,3 +98,30 @@ Of course every more clever logic is allowed: for example a developer could also
 ```
 These are all valid calls.
 
+Sub-commands
+------------
+Let's start from the previous example.
+If you've followed with attention the previous section, you will have for sure a question: what about if a distracted user calls the following line?
+```
+    prompt> call contact Barack number 01234567 
+```
+Developer's callback will receive both a username and a number, that might or not related to the same person to call.
+It's clear that parameter coherence needs to be taken care by the developer, who has to implement parameters validity check.
+Climinal provides an option to handle this cases differently. Say that your "call" has two sub-commands: "number" and "contact". In that case you will have three separate commands: **call**, **call number** and **call contact**. This will result of course in calling three separate developer's callbacks, but in that case the callback will implicitly refer to the proper action. Let's give a name to the three developer's callbacks: *call_cbk()*, *call_number_cbk()* and *call_contact_cbk()*:
+```
+    #Calling call_cbk()
+    prompt> call 01234567
+    #Calling call_contact_cbk()
+    prompt> call contact Barack
+    #Calling call_cbk()
+    prompt> call Donald retry yes
+    #Calling call_number_cbk()
+    prompt> call number 76543210 retry no
+    #Invalid command: this will call call_contact_cbk, but it's easy to check input validity
+    prompt> call contact Barack number 01234567
+    #Invalid command: this will call call_number_cbk, but it's easy to check input validity
+    prompt> call number 01234567 contact Barack 
+```
+
+Using *Sub-commands* has pros and cons: it requires additional callbacks to be written, but in general their implementation is easier, resulting in more readable code.
+In simple examples like this, it is actually quite the same, but in complex scenarios Sub-commands could save tons of input validity checks
