@@ -72,6 +72,16 @@ Back to the *call* example, if instead of defining a parameter named *number* we
 ```
     prompt> call 01234567
 ```
+Please note that in this simple example, phone number is a *mandatory* parameter to address the recipient, so no matter whether implemented via default parameter or by definining "number", the relevant parameter is *required*.
+
+Of course, a single user line could specify more than one parameter at a time. Let's introduce for example a *retry* parameter, that tells to the developer whether to implement an automatic retry in case the recipient is busy.
+```
+    prompt> call number 01234567
+    prompt> call number 01234567 retry yes
+    prompt> call number 01234567 retry no
+```
+In that case, retry could be mandatory (in that case the first line won't be allowed), or not (assuming a default behaviour). Climinal is completely flexible, it's up to the developer deciding the level of flexibility allowed.
+
 Say now that your platform supports more ways to address the call recipient (say for example you can call a *phone* number or a *contact*).
 In that case you might have an additional parameter, called *contact* to call a specific contact in your contact list.
 ```
@@ -79,8 +89,12 @@ In that case you might have an additional parameter, called *contact* to call a 
     prompt> call contact Barack
 ```
 So you are using two separate parameters to specify a phone number or a contact name. Please note that, since every command is one-to-one related to a user callback that implements the functionality, both inputs will call the same developer's callback, so it is up to the developer implementing the logic to implement the call based on user input.
-Of course any more clever logic is allowed: for example a developer could also add some logic to the default parameter handling, allowing something like:
+Of course every more clever logic is allowed: for example a developer could also add some logic to the default parameter handling, allowing something like:
 ```
     prompt> call 01234567
-    prompt> call Barack
+    prompt> call contact Barack
+    prompt> call Donald retry yes
+    prompt> call number 76543210 retry no
 ```
+These are all valid calls.
+
