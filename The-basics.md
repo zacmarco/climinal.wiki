@@ -124,4 +124,4 @@ prompt> call number 01234567 contact Barack
 ```
 
 Using *Sub-commands* has pros and cons: it requires additional callbacks to be written, but in general their implementation is easier, resulting in more readable code.
-In simple examples like this, it is actually pretty much the same, but in complex scenarios Sub-commands could save tons of input validity checks.
+In simple examples like this, it is actually pretty much the same, but in complex scenarios Sub-commands could save tons of input validity checks and make the code more readable.
