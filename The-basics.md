@@ -10,7 +10,7 @@ There is no automatic structure generation, in fact there is no structure at all
 **Climinal** is very different: it gives a pre-built flexible and customizable engine that takes care of almost everything is needed to implemente the desired CLI, leaving to the user the only task of defining the layout in a text (XML or JSON) file, and letting Climinal code generator make the rest of the job. It's fair enough to claim that Climinal is very focused on a specific style of CLI, but in a very flexible way, with the purpose of unloading the user from all the extra effort.
 
 
-CLI structure: contexts, commands and sub-commands
+CLI structure: contexts, commands and parameters
 ------------
 
 Climinal is based on a context tree, where each context has a predefined set of commands and a custom prompt. So to better clarify, different commands in different contexts.
@@ -26,13 +26,13 @@ The following picture shows the generic structure of the Context tree
 Here some definitions:
 
 * a **Command** is a single command that can be executed by the CLI when its name is typed in the relevan context
-* a **Context** is a container of commands, and it is used to have different views of available commands depending on current active context. Climinal provides an easy mechanism to switch from one context to the other. 
-* a **Subcommand** is a specialization of a parent command, and gives the user the possibilities of adding more information about the specific sub-function that the user wants to use. A Subcommand is in fact a separate Command to its parent.
+* a **Context** is a container of commands, and it is used to have different views of available commands depending on current *active context*. Climinal provides an easy mechanism to switch from one context to the other. 
+* a **Sub-command** is a specialization of a parent command, and gives the user the possibilities of adding more information about the specific sub-function that the user wants to use. A Sub-command is in fact a separate Command to its parent.
 * a **Parameter** is the input data to be passed to the command. Values specified by the user are the actual data needed to implement the required actions
 
 Each of the entities above require additional information to be defined:
 
-* A Context requires a *prompt* to be displayed when execution is in that context
+* A Context requires a *prompt* to be displayed when executing while that context is active
 * A Command or a sub-command requires a *name*, a *brief description* of the command, a *complete description* (aka *help*) of the command usage, and a *callback* to be called to execute the command action.
 * A Parameter requires a *name* and a *description*. Furthermore, developer needs to specify whether a Parameter is mandatory to run a specific command, as well as the number of values that need to be specified.
 
