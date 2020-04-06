@@ -105,9 +105,9 @@ If you've followed with attention the previous section, you will have for sure a
 ```
 prompt> call contact Barack number 01234567 
 ```
-Developer's callback will receive both a username and a number, that might or not related to the same person to call.
+Developer's callback will receive both a *contact* name and a *number*, that might or not be related to the same person to call.
 It's clear that parameter coherence needs to be taken care by the developer, who has to implement parameters validity check.
-Climinal provides an option to handle this cases differently. Say that your "call" has two sub-commands: "number" and "contact". In that case you will have three separate commands: **call**, **call number** and **call contact**. This will result of course in calling three separate developer's callbacks, but in that case the callback will implicitly refer to the proper action. Let's give a name to the three developer's callbacks: *call_cbk()*, *call_number_cbk()* and *call_contact_cbk()*:
+Climinal provides an option to handle this case differently. Say that your "call" has two sub-commands: "number" and "contact". In that case you will have three separate commands: **call**, **call number** and **call contact**. This will result of course in calling three separate developer's callbacks, but in that case the callback will implicitly refer to the proper action. Let's give a name to the three developer's callbacks: *call_cbk()*, *call_number_cbk()* and *call_contact_cbk()*:
 ```
 #Calling call_cbk()
 prompt> call 01234567
