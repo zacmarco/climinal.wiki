@@ -26,13 +26,13 @@ The following picture shows the generic structure of the Context tree
 Here some definitions:
 
 * a **Command** is a single command that can be executed by the CLI when its name is typed in the relevan context
-* a **Context** is a container of commands, and it is used to have different views of available commands
-* s **Subcommand** is a specialization of a parent command, and gives the user the possibilities of adding more information about the specific sub-function that the user wants to use.
+* a **Context** is a container of commands, and it is used to have different views of available commands depending on current active context. Climinal provides an easy mechanism to switch from one context to the other. 
+* a **Subcommand** is a specialization of a parent command, and gives the user the possibilities of adding more information about the specific sub-function that the user wants to use. A Subcommand is in fact a separate Command to its parent.
 
 Each of the entities above require additional information to be defined:
 
 * A Context requires a *prompt* to be displayed when execution is in that context
-* A Command or a sub-command requires a *name*, a *brief description* of the command, a *complete description* of the command usage, and a *callback* to be called to execute the command action.
+* A Command or a sub-command requires a *name*, a *brief description* of the command, a *complete description* (aka *help*) of the command usage, and a *callback* to be called to execute the command action.
 
 Here follow some rules:
 
@@ -47,20 +47,20 @@ Here follow some rules:
     * *going up the tree*: execute the ***exit*** command
     * *going to the main context*: execute the ***end*** command 
 
-Commands and sub-commands are treated exactly the same way, so starting from now this Wiki will refer to both entities with the more generic term "command", unless explicitly clarified.
+Commands and sub-commands are treated exactly the same way, so from now on this Wiki will refer to both entities with the more generic term *Command*, unless explicitly specified.
 
 
 Parameters
 ------------
 
-Commands can be enriched with parameters, that represent the input data to be given to a specific command.
-For example, say you have a command named *call*, you can add the parameter ***number*** to specify what number to call.
+Commands can be enriched with parameters, that are in fact the input data to be given to a specific command.
+For example, say you have a command named *call* to perform a voice call. You can add the parameter ***number*** to specify what number to call.
 
 In that case, your command would look like the following:
-
+```
     prompt> call number 01234567
-
-In this case, the parameter name is "number", and it would require one value to be indicated at runtime after the parameter name, that is actually the number to be called.
+```
+In this case, the parameter name is "number", and it would require one value (01234567 in this example) to be specified at runtime after the parameter name, that is actually the number to be called.
 Every command can have zero, one or multiple parameters associated.
 For every parameter, the CLI designer has to specify whether it is a mandatory parameter: in that case, the CLI user has to specify the parameters and its associated value in order to run the related command.
 There is no limitation on the number of parameters that can be defined for a command.
@@ -69,6 +69,18 @@ There is also possibility to have, for each command, a *default* parameter, that
 Every command might have up to one default parameter; when calling the command, it has to be the very first parameter.
 
 Back to the *call* example, if instead of defining a parameter named *number* we assume that the number is the default parameter, the command would then look like:
-
+```
     prompt> call 01234567
-
+```
+Say now that your platform supports more ways to address the call recipient (say for example you can call a *phone* number or a *contact*).
+In that case you might have an additional parameter, called *contact* to call a specific contact in your contact list.
+```
+    prompt> call number 01234567
+    prompt> call contact Barack
+```
+So you are using two separate parameters to specify a phone number or a contact name. Please note that, since every command is one-to-one related to a user callback that implements the functionality, both inputs will call the same developer's callback, so it is up to the developer implementing the logic to implement the call based on user input.
+Of course any more clever logic is allowed: for example a developer could also add some logic to the default parameter handling, allowing something like:
+```
+    prompt> call 01234567
+    prompt> call Barack
+```
