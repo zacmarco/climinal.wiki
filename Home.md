@@ -1,5 +1,3 @@
-# TEST
-
 **Climinal** is a SW library that allows you to implement multi-context CLIs in an extremely easy way.
 
 Some popular features supported by Climinal are:
