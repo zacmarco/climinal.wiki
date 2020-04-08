@@ -5,7 +5,7 @@ Some popular features supported by Climinal are:
 
 * multi-context environment
 
-* XML based structure definition
+* XML or JSON based structure definition
 
 * from simple and flat to complex multi-context CLIs
 
