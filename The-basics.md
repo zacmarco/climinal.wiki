@@ -21,7 +21,9 @@ Commands can also be organized in trees, so giving the ability of defining subco
 
 The following picture shows the generic structure of the Context tree
 
-**TODO:add image**
+
+[[images/Climinal_basic_tree.png]]
+
 
 Here some definitions:
 
