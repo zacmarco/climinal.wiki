@@ -1,5 +1,3 @@
-**Building Climinal**
-============
 **Climinal** is made of two main components:
 
 * The Climinal library, that needs to be linked by the application code, and that provide all the APIs to configure and start a Climinal shell
